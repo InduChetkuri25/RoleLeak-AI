@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
     "build": "vite build",
+    "build:pages": "vite build --mode pages --base=/RoleLeak-AI/ --outDir dist-pages",
     "start": "node server/index.js",
     "test": "node --test test/*.test.js",
     "test:e2e": "playwright test"

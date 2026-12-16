@@ -10,6 +10,8 @@ import {
 import { evaluate } from '../server/model.js';
 import './style.css';
 
+const browserDemo = import.meta.env.MODE === 'pages';
+
 const navGroups = [
   { name: 'WORKSPACE', links: [{ id: 'overview', label: 'Overview', icon: LayoutDashboard }, { id: 'activity', label: 'Activity log', icon: Activity }] },
   { name: 'AUTHORIZATION', links: [{ id: 'policies', label: 'Policy studio', icon: SlidersHorizontal }, { id: 'simulator', label: 'Policy simulator', icon: FlaskConical }, { id: 'matrix', label: 'Permission matrix', icon: Grid2X2 }] },
@@ -24,6 +26,10 @@ const percentage = (numerator, denominator) => denominator ? Math.round(numerato
 const titleCase = (value) => value[0].toUpperCase() + value.slice(1);
 
 async function api(path, body) {
+  if (browserDemo) {
+    const { browserRequest } = await import('./browser-workspace.js');
+    return browserRequest(path, body);
+  }
   const res = await fetch('/api' + path, body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   });
@@ -170,7 +176,7 @@ function Overview({ data, run, running }) {
       <button className="button secondary" disabled={!data.latest} onClick={() => download(`roleleak-v${data.version.id}-report.json`, data.latest)}><ArrowDownToLine size={16} /> Export report</button>
       <button className="button primary" disabled={running} onClick={run}><FlaskConical size={17} /> {running ? 'Running checks…' : 'Run policy checks'}</button>
     </PageTitle>
-    <div className="model-banner"><span className="model-icon"><ShieldCheck size={23} /></span><div><strong>Synthetic model</strong><p>Decisions and checks run against fictional identities and resources.</p></div><Pill tone="success"><span className="dot teal" /> Local simulation</Pill></div>
+    <div className="model-banner"><span className="model-icon"><ShieldCheck size={23} /></span><div><strong>Synthetic model</strong><p>{browserDemo ? 'Fictional data and policy revisions stay in this browser.' : 'Decisions and checks run against fictional identities and resources.'}</p></div><Pill tone="success"><span className="dot teal" /> Local simulation</Pill></div>
     <div className="stats">
       <StatCard label="Policy rules" value={data.version.rules.length} note={`Active policy version v${data.version.id}`} icon={FileCheck2} tone="aqua" href="#policies" />
       <StatCard label="Checks executed" value={results.length} note={`${data.contractCount} contracts in the suite`} icon={ListChecks} tone="blue" href="#checks" />

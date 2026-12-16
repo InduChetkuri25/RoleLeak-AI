@@ -30,3 +30,8 @@ To use an installed Chromium, set `ROLELEAK_CHROMIUM` to its executable instead 
 ## Try a policy revision
 
 Open **Policy studio**, enable the tenant condition on **Analyst report exports**, and enable the ownership condition on **Editors manage invoices**. Save a new version and run the policy checks again. The seeded run records 14 of 16 passing checks. The two changes bring the local suite to 16 passing checks while preserving the earlier policy version and run in SQLite.
+
+
+## GitHub Pages demo
+
+Run `npm run build:pages` to produce a static edition in `dist-pages/`. It runs the same policy engine against the fictional workspace directly in the browser. Policy versions and checks are stored per browser. The server edition uses SQLite for shared persistence.
