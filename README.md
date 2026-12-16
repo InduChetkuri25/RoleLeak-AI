@@ -1,5 +1,7 @@
 # RoleLeak AI
 
+[Open the live demo](https://induchetkuri25.github.io/RoleLeak-AI/)
+
 RoleLeak AI is a local authorization studio for a fictional multi-tenant workspace. It evaluates structured policies, displays decision traces and a permission matrix, checks expected access contracts, and stores policy revisions and check evidence in SQLite.
 
 ## Run locally
